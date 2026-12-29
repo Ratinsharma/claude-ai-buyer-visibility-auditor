@@ -1,0 +1,12 @@
+{
+  "brand": {"names": ["Tidewell"], "domains": ["tidewell.example"], "not_names": ["Tidewell Marine"]},
+  "rivals": [
+    {"names": ["Routely"], "domains": ["routely.example"]},
+    {"names": ["Fleetnote", "Fleet Note"], "domains": ["fleetnote.example"]}
+  ],
+  "questions": {
+    "q1": "What are the best route planning tools for a small delivery company?",
+    "q2": "How can a bakery with six vans stop missing delivery windows?",
+    "q3": "Is Tidewell any good?"
+  }
+}
