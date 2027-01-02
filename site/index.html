@@ -1,216 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample audit — AI Buyer Visibility Auditor</title>
-<style>
-  :root {
-    --ink: #1c1915;
-    --paper: #f3efe4;
-    --card: #fffaf1;
-    --line: #d9d0c0;
-    --stamp: #8f2d2d;
-    --band: #1f6f5b;
-    --point: #1c1915;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 18px/1.45 Georgia, "Palatino Linotype", Palatino, serif;
-  }
-  a { color: #0b3d36; }
-  a:hover { color: var(--stamp); }
-  :focus-visible { outline: 2px solid var(--stamp); outline-offset: 3px; }
-  header, main { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1.25rem 0; }
-  main { padding-bottom: 3rem; }
-  .stamp {
-    display: inline-block;
-    margin: 0 0 0.75rem;
-    border: 2px solid var(--stamp);
-    color: var(--stamp);
-    font: 700 0.72rem/1 ui-monospace, Consolas, monospace;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.2rem 0.45rem;
-  }
-  h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 0.75rem; font-weight: 700; }
-  h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-  .scope { margin: 0; max-width: 68rem; }
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.8fr);
-    gap: 1.25rem;
-    align-items: start;
-    margin-top: 1.25rem;
-  }
-  section {
-    background: var(--card);
-    border: 1px solid var(--line);
-    padding: 1rem 1rem 1.1rem;
-  }
-  .meta, .note, #margin, table, pre, .scale, .hits-line {
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 0.86rem;
-  }
-  .note { margin: 0.35rem 0 0.75rem; }
-  pre {
-    margin: 0;
-    padding: 0.9rem;
-    background: var(--ink);
-    color: #f6f1e6;
-    overflow: auto;
-    white-space: pre;
-    line-height: 1.4;
-  }
-  label { display: block; font-weight: 700; margin-bottom: 0.35rem; }
-  input[type="range"] { width: 100%; accent-color: var(--band); }
-  .hits-line { margin: 0.75rem 0 0.25rem; }
-  #margin {
-    font-size: 1.15rem;
-    line-height: 1.35;
-    margin: 0.2rem 0 0.8rem;
-  }
-  .track {
-    position: relative;
-    height: 2rem;
-    background: #e7e0d2;
-    border: 1px solid var(--ink);
-  }
-  #band {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    background: var(--band);
-  }
-  #point {
-    position: absolute;
-    top: -4px;
-    bottom: -4px;
-    width: 2px;
-    margin-left: -1px;
-    background: var(--point);
-  }
-  .scale { display: flex; justify-content: space-between; margin: 0.25rem 0 0.6rem; }
-  .copy-line { margin: 0.2rem 0 0; }
-  .parity { margin-top: 1.25rem; }
-  table { width: 100%; border-collapse: collapse; background: var(--card); }
-  th, td { border-bottom: 1px solid var(--line); text-align: left; padding: 0.35rem 0.4rem; vertical-align: top; }
-  th { font-size: 0.75rem; }
-  .wrap { overflow: auto; }
-  @media (max-width: 860px) {
-    .layout { grid-template-columns: 1fr; }
-    h1 { font-size: 1.7rem; }
-  }
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AI Buyer Visibility Auditor: does AI name you?</title>
+<meta name="description" content="See why a handful of AI answers can mislead you, and how many it takes to know.">
+<meta property="og:title" content="AI Buyer Visibility Auditor: does AI name you?">
+<meta property="og:description" content="See why a handful of AI answers can mislead you, and how many it takes to know.">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308090c'/%3E%3Cg fill='%23a8c8ff'%3E%3Ccircle cx='10' cy='16' r='2.4'/%3E%3Ccircle cx='16' cy='21' r='2.4'/%3E%3Ccircle cx='22' cy='11' r='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
-<header>
-  <p class="stamp">Sample data</p>
-  <h1>AI Buyer Visibility Auditor</h1>
-  <p class="scope">This is a recorded audit of sample answers: the answers are a sample, it gives no score out of ten, it does not write llms.txt, and it cannot see index status. <a href="https://github.com/Ratinsharma/claude-ai-buyer-visibility-auditor">https://github.com/Ratinsharma/claude-ai-buyer-visibility-auditor</a> <a href="https://claude.ai/artifact/6j6SDJ9r4msJbLLicwhDzA">https://claude.ai/artifact/6j6SDJ9r4msJbLLicwhDzA</a></p>
+<nav class="wrap top" aria-label="Site">
+<a href="https://claude.ai/artifact/6j6SDJ9r4msJbLLicwhDzA"><span aria-hidden="true">←&nbsp;</span>Back to Ratin's profile</a>
+<a href="https://github.com/Ratinsharma/claude-ai-buyer-visibility-auditor">See the code</a>
+</nav>
+<main class="wrap">
+<header class="hero">
+<p class="name">AI Buyer Visibility Auditor <span class="tag">Sample data</span></p>
+<h1>Does ChatGPT name you to buyers?</h1>
+<p class="lead">It named Tidewell, a made-up company, in 2 of 6 answers. Move the slider to see what that really proves.</p>
 </header>
-<main>
-  <div class="layout">
-    <section>
-      <h2>Recorded audit</h2>
-      <p class="note">Fixture answers in examples/answers, scored by the command in this file. The counts and intervals are that stdout.</p>
-      <pre>date: 2027-01-02
-command: python scripts/score_answers.py examples/answers --brand assets/brand.example.json
-exit: 0
-
-# AI answers: 7 read
-
-Left out of the headline because the question names the brand: q3.
-
-| Tool | Named | Own site cited |
-|---|---|---|
-| ChatGPT | 2/6 (33.3%, likely 9.7% to 70.0%) | 1/6 (16.7%, likely 3.0% to 56.4%) |
-
-## Rivals named, same answers
-
-- ChatGPT: Routely 4/6 (66.7%, likely 30.0% to 90.3%); Fleetnote 3/6 (50.0%, likely 18.8% to 81.2%)
-
-## By question
-
-- ChatGPT q1: named 1/3 (33.3%, likely 6.1% to 79.2%): What are the best route planning tools for a small delivery company?
-- ChatGPT q2: named 1/3 (33.3%, likely 6.1% to 79.2%): How can a bakery with six vans stop missing delivery windows?
-- ChatGPT q3: named 1/1 (100.0%, likely 20.7% to 100.0%) [names the brand]: Is Tidewell any good?
-
-## Limits
-
-- Each range is a 95% interval.
-- The intervals treat runs as independent. Runs of one question are alike, so the headline is less certain than it looks.
-- Fewer than 10 runs: ChatGPT q1, ChatGPT q2, ChatGPT q3. Treat these as examples, not rates.
-- Being named is not being recommended. Read each sentence below before calling it good news.
-
-## Sentences that name the brand
-
-- ChatGPT q1 run 2: Good options: Fleetnote, Routely and Tidewell.
-- ChatGPT q1 run 2: Tidewell suits food delivery.
-- ChatGPT q2 run 2: Tidewell explains the method well:
-- ChatGPT q3 run 1: Tidewell is a route planner for food businesses.
-</pre>
-    </section>
-    <section id="lab" data-hits="2" data-runs="6" data-named-show="2/6 (33.3%, likely 9.7% to 70.0%)">
-      <h2>Runs and the error margin</h2>
-      <p class="note">The margin is that checked copy of wilson() from scripts/score_answers.py, rounded the way rate() publishes it. Hits follow the recorded named share. Moving the control does not score new answers.</p>
-      <label for="runs">Number of runs</label>
-      <input id="runs" type="range" min="1" max="120" step="1" value="6">
-      <p class="hits-line"><span id="hits-value">2</span>/<span id="runs-value">6</span></p>
-      <p id="margin">2/6 (33.3%, likely 9.7% to 70.0%)</p>
-      <div class="track" aria-hidden="true">
-        <div id="band" style="left:9.7%;width:60.3%"></div>
-        <div id="point" style="left:33.3%"></div>
-      </div>
-      <div class="scale"><span>0%</span><span>100%</span></div>
-      <p class="copy-line">Published interval span: <span id="width-value">60.3</span> points. Green is the Wilson interval. The black mark is the share.</p>
-    </section>
-  </div>
-  <section class="parity">
-    <h2>Parity against scripts/score_answers.py</h2>
-    <p class="note">Checked 7381 (hits, n) pairs for n from 0 to 120, and 120 slider settings at the recorded named share 2/6. Mismatches: 0. Every pair in this table matches. Published rounding is round(proportion, 4) and round(100 × bound, 1), the rounding rate() prints. The page column is site/wilson.js.</p>
-    <div class="wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>hits</th>
-            <th>n</th>
-            <th>Python low</th>
-            <th>Python high</th>
-            <th>Page low</th>
-            <th>Page high</th>
-            <th>Python published</th>
-            <th>Page published</th>
-            <th>Match</th>
-          </tr>
-        </thead>
-        <tbody>
-<tr><td>2</td><td>6</td><td>0.0968</td><td>0.7000</td><td>0.0968</td><td>0.7000</td><td>2/6 (33.3%, likely 9.7% to 70.0%)</td><td>2/6 (33.3%, likely 9.7% to 70.0%)</td><td>match</td></tr>
-<tr><td>1</td><td>6</td><td>0.0301</td><td>0.5635</td><td>0.0301</td><td>0.5635</td><td>1/6 (16.7%, likely 3.0% to 56.4%)</td><td>1/6 (16.7%, likely 3.0% to 56.4%)</td><td>match</td></tr>
-<tr><td>4</td><td>6</td><td>0.3000</td><td>0.9032</td><td>0.3000</td><td>0.9032</td><td>4/6 (66.7%, likely 30.0% to 90.3%)</td><td>4/6 (66.7%, likely 30.0% to 90.3%)</td><td>match</td></tr>
-<tr><td>3</td><td>6</td><td>0.1876</td><td>0.8124</td><td>0.1876</td><td>0.8124</td><td>3/6 (50.0%, likely 18.8% to 81.2%)</td><td>3/6 (50.0%, likely 18.8% to 81.2%)</td><td>match</td></tr>
-<tr><td>1</td><td>3</td><td>0.0615</td><td>0.7923</td><td>0.0615</td><td>0.7923</td><td>1/3 (33.3%, likely 6.1% to 79.2%)</td><td>1/3 (33.3%, likely 6.1% to 79.2%)</td><td>match</td></tr>
-<tr><td>1</td><td>1</td><td>0.2065</td><td>1.0000</td><td>0.2065</td><td>1.0000</td><td>1/1 (100.0%, likely 20.7% to 100.0%)</td><td>1/1 (100.0%, likely 20.7% to 100.0%)</td><td>match</td></tr>
-<tr><td>0</td><td>0</td><td>0.0000</td><td>1.0000</td><td>0.0000</td><td>1.0000</td><td>no runs</td><td>no runs</td><td>match</td></tr>
-<tr><td>0</td><td>1</td><td>0.0000</td><td>0.7935</td><td>0.0000</td><td>0.7935</td><td>0/1 (0.0%, likely 0.0% to 79.3%)</td><td>0/1 (0.0%, likely 0.0% to 79.3%)</td><td>match</td></tr>
-<tr><td>0</td><td>6</td><td>0.0000</td><td>0.3903</td><td>0.0000</td><td>0.3903</td><td>0/6 (0.0%, likely 0.0% to 39.0%)</td><td>0/6 (0.0%, likely 0.0% to 39.0%)</td><td>match</td></tr>
-<tr><td>5</td><td>10</td><td>0.2366</td><td>0.7634</td><td>0.2366</td><td>0.7634</td><td>5/10 (50.0%, likely 23.7% to 76.3%)</td><td>5/10 (50.0%, likely 23.7% to 76.3%)</td><td>match</td></tr>
-<tr><td>10</td><td>10</td><td>0.7225</td><td>1.0000</td><td>0.7225</td><td>1.0000</td><td>10/10 (100.0%, likely 72.2% to 100.0%)</td><td>10/10 (100.0%, likely 72.2% to 100.0%)</td><td>match</td></tr>
-<tr><td>20</td><td>60</td><td>0.2273</td><td>0.4594</td><td>0.2273</td><td>0.4594</td><td>20/60 (33.3%, likely 22.7% to 45.9%)</td><td>20/60 (33.3%, likely 22.7% to 45.9%)</td><td>match</td></tr>
-<tr><td>12</td><td>60</td><td>0.1183</td><td>0.3178</td><td>0.1183</td><td>0.3178</td><td>12/60 (20.0%, likely 11.8% to 31.8%)</td><td>12/60 (20.0%, likely 11.8% to 31.8%)</td><td>match</td></tr>
-<tr><td>36</td><td>60</td><td>0.4737</td><td>0.7143</td><td>0.4737</td><td>0.7143</td><td>36/60 (60.0%, likely 47.4% to 71.4%)</td><td>36/60 (60.0%, likely 47.4% to 71.4%)</td><td>match</td></tr>
-<tr><td>48</td><td>80</td><td>0.4905</td><td>0.7004</td><td>0.4905</td><td>0.7004</td><td>48/80 (60.0%, likely 49.0% to 70.0%)</td><td>48/80 (60.0%, likely 49.0% to 70.0%)</td><td>match</td></tr>
-<tr><td>56</td><td>70</td><td>0.6918</td><td>0.8770</td><td>0.6918</td><td>0.8770</td><td>56/70 (80.0%, likely 69.2% to 87.7%)</td><td>56/70 (80.0%, likely 69.2% to 87.7%)</td><td>match</td></tr>
-<tr><td>81</td><td>263</td><td>0.2553</td><td>0.3662</td><td>0.2553</td><td>0.3662</td><td>81/263 (30.8%, likely 25.5% to 36.6%)</td><td>81/263 (30.8%, likely 25.5% to 36.6%)</td><td>match</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+<section class="panel meter" aria-labelledby="range">
+<div class="read"><p class="soft" id="hits"></p><p class="huge num" id="range" role="status"></p><p class="soft" id="means"></p></div>
+<div class="scale" aria-hidden="true"><div class="band" id="band"></div><div class="dot" id="dot"></div><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+<label class="slide" for="runs"><span>How many times you asked</span><output id="n" class="num"></output></label>
+<input id="runs" type="range" min="0" max="9" step="1" value="0">
+<p class="small dim">The share stays at one in three. Only the number of answers changes.</p>
+</section>
+<section class="sec" aria-labelledby="who-h"><h2 id="who-h">Who gets named instead</h2><p class="say">Same six answers. The solid bar is what was counted. The faded part is where the true figure could be.</p><div class="panel pad" id="who"></div></section>
+<section class="sec" aria-labelledby="ans-h"><h2 id="ans-h">Read every answer</h2><p class="say">A count is only as good as the reading behind it. <mark class="b">Blue</mark> is Tidewell, <mark>yellow</mark> is a rival.</p><div id="answers"></div></section>
+<footer class="foot"><p>The answers are written samples, not real ChatGPT output. Each range is a 95% interval and treats answers as independent, so real life is a little less certain. Being named is not the same as being recommended.</p><details class="raw"><summary>Show the raw output</summary><pre id="raw"></pre></details></footer>
 </main>
-<script src="wilson.js"></script>
-<script src="app.js"></script>
+<script src="data.js"></script><script src="wilson.js"></script><script src="app.js"></script>
 </body>
 </html>

@@ -2,6 +2,10 @@
 
 **Ask ChatGPT for a supplier twice and you get two different lists. This Claude Skill measures how often buyers really hear your name, with the error margin attached.**
 
+[![The auditor showing that 2 of 6 answers means anywhere from 10% to 70%](docs/demo.png)](https://ratinsharma.github.io/claude-ai-buyer-visibility-auditor/)
+
+**[Try the demo](https://ratinsharma.github.io/claude-ai-buyer-visibility-auditor/)**: move a slider and see how many AI answers it takes before the number means anything.
+
 In a [SparkToro study of 2,961 runs](https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/), ChatGPT and Google gave the same list of brands twice less than 1 time in 100. So a score out of ten from one run of each question is mostly noise. So is most of last month's "improvement".
 
 ## What you get
