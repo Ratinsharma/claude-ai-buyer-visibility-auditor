@@ -1,0 +1,29 @@
+date: 2027-01-02
+score command: python scripts/score_answers.py examples/answers --brand assets/brand.example.json
+page copy: site/wilson.js
+python function: scripts/score_answers.py wilson()
+grid pairs: 7381
+grid mismatches: 0
+slider pairs: 120
+slider mismatches: 0
+published rounding: round(proportion, 4) and round(100 * bound, 1) as in rate()
+result: every pair matches the published rounding
+
+hits	n	python_low4	python_high4	page_low4	page_high4	python_published	page_published	match
+2	6	0.0968	0.7000	0.0968	0.7000	2/6 (33.3%, likely 9.7% to 70.0%)	2/6 (33.3%, likely 9.7% to 70.0%)	match
+1	6	0.0301	0.5635	0.0301	0.5635	1/6 (16.7%, likely 3.0% to 56.4%)	1/6 (16.7%, likely 3.0% to 56.4%)	match
+4	6	0.3000	0.9032	0.3000	0.9032	4/6 (66.7%, likely 30.0% to 90.3%)	4/6 (66.7%, likely 30.0% to 90.3%)	match
+3	6	0.1876	0.8124	0.1876	0.8124	3/6 (50.0%, likely 18.8% to 81.2%)	3/6 (50.0%, likely 18.8% to 81.2%)	match
+1	3	0.0615	0.7923	0.0615	0.7923	1/3 (33.3%, likely 6.1% to 79.2%)	1/3 (33.3%, likely 6.1% to 79.2%)	match
+1	1	0.2065	1.0000	0.2065	1.0000	1/1 (100.0%, likely 20.7% to 100.0%)	1/1 (100.0%, likely 20.7% to 100.0%)	match
+0	0	0.0000	1.0000	0.0000	1.0000	no runs	no runs	match
+0	1	0.0000	0.7935	0.0000	0.7935	0/1 (0.0%, likely 0.0% to 79.3%)	0/1 (0.0%, likely 0.0% to 79.3%)	match
+0	6	0.0000	0.3903	0.0000	0.3903	0/6 (0.0%, likely 0.0% to 39.0%)	0/6 (0.0%, likely 0.0% to 39.0%)	match
+5	10	0.2366	0.7634	0.2366	0.7634	5/10 (50.0%, likely 23.7% to 76.3%)	5/10 (50.0%, likely 23.7% to 76.3%)	match
+10	10	0.7225	1.0000	0.7225	1.0000	10/10 (100.0%, likely 72.2% to 100.0%)	10/10 (100.0%, likely 72.2% to 100.0%)	match
+20	60	0.2273	0.4594	0.2273	0.4594	20/60 (33.3%, likely 22.7% to 45.9%)	20/60 (33.3%, likely 22.7% to 45.9%)	match
+12	60	0.1183	0.3178	0.1183	0.3178	12/60 (20.0%, likely 11.8% to 31.8%)	12/60 (20.0%, likely 11.8% to 31.8%)	match
+36	60	0.4737	0.7143	0.4737	0.7143	36/60 (60.0%, likely 47.4% to 71.4%)	36/60 (60.0%, likely 47.4% to 71.4%)	match
+48	80	0.4905	0.7004	0.4905	0.7004	48/80 (60.0%, likely 49.0% to 70.0%)	48/80 (60.0%, likely 49.0% to 70.0%)	match
+56	70	0.6918	0.8770	0.6918	0.8770	56/70 (80.0%, likely 69.2% to 87.7%)	56/70 (80.0%, likely 69.2% to 87.7%)	match
+81	263	0.2553	0.3662	0.2553	0.3662	81/263 (30.8%, likely 25.5% to 36.6%)	81/263 (30.8%, likely 25.5% to 36.6%)	match
