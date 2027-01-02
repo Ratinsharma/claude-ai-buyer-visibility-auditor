@@ -35,7 +35,7 @@ Scripts read robots.txt, count names and links, and work out the ranges. Claude 
 npx skills add Ratinsharma/claude-ai-buyer-visibility-auditor
 ```
 
-Then say: **"Why does ChatGPT recommend our competitor?"** or **"Are we blocking AI crawlers?"** It needs Python 3.9 or later and nothing else.
+Then say: **"Why does ChatGPT recommend our competitor?"** or **"Are we blocking AI crawlers?"** The scripts use only the Python 3.9 standard library. The install command above needs Node. Checking a live URL needs a network. The tests do not.
 
 ## Does it work?
 
